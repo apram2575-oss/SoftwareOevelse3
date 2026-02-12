@@ -1,6 +1,7 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <algorithm>
 
 int main() {
     std::ifstream file("values.txt");
@@ -10,16 +11,20 @@ int main() {
     }
 
     double value;
-    double value = 0;
+    double maxVal;
 
-    while (file >> value) {
-    	std::cout << value << std::endl;
-	sum += value;
+    if(file >> value) {
+    	maxVal = value; 
+}
+        while (file >> value) {
+        	std::cout << value << std::endl;
+        	maxVal = std::max(maxVal, value);
+          
     }
 
     file.close();
 
-   std::cout << "The sum of the value is: " << sum << std::endl;
+   std::cout << "The maximal value is: " << maxVal << std::endl;
 
     return 0;
 }
